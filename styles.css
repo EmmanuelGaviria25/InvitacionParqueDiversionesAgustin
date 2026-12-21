@@ -51,7 +51,7 @@ body {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 50% 42%, rgba(255, 198, 92, 0.20) 0%, rgba(158, 21, 34, 0.22) 42%, var(--bg-deep) 84%),
+    radial-gradient(circle at 50% 42%, rgba(255, 196, 61, 0.28) 0%, rgba(220, 42, 62, 0.28) 42%, var(--bg-deep) 84%),
     linear-gradient(160deg, #100b1a 0%, var(--bg-mid) 50%, #2a1426 100%);
   pointer-events: none;
 }
@@ -114,7 +114,7 @@ body {
   opacity: 0;
   z-index: 1;
   pointer-events: none;
-  filter: saturate(1.24) contrast(1.06) brightness(1.03);
+  filter: saturate(1.62) contrast(1.14) brightness(1.04);
   transform: translateZ(0);
   transition: opacity 80ms linear;
 }
@@ -132,7 +132,7 @@ body {
   object-fit: cover;
   z-index: 4;
   pointer-events: none;
-  filter: saturate(1.24) contrast(1.06) brightness(1.03);
+  filter: saturate(1.62) contrast(1.14) brightness(1.04);
   transform: translateZ(0);
   transition: opacity 280ms ease;
 }
@@ -204,7 +204,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.38em;
-  color: #9d3023;
+  color: #c82323;
   font-family: var(--font-ui);
   font-size: 0.52em;
   font-weight: 700;
@@ -214,7 +214,7 @@ body {
 }
 
 .ticket-eyebrow-diamond {
-  color: #c98c2e;
+  color: #e09612;
   font-size: 0.92em;
 }
 
@@ -225,8 +225,8 @@ body {
   font-weight: 800;
   line-height: 0.96;
   letter-spacing: -0.015em;
-  color: #a83224;
-  text-shadow: 0 0.04em 0 #f2cf84;
+  color: #d42424;
+  text-shadow: 0 0.04em 0 #ffd76e;
 }
 
 /* Centerpiece double-ruled letterpress date stamp */
@@ -234,12 +234,12 @@ body {
   width: 90%;
   padding: 0.42em 0.55em 0.45em;
   border-radius: 0.72em;
-  background: linear-gradient(180deg, rgba(255, 251, 241, 0.72) 0%, rgba(244, 227, 192, 0.34) 100%);
-  border: 1.5px solid rgba(196, 136, 44, 0.58);
+  background: linear-gradient(180deg, rgba(255, 252, 242, 0.80) 0%, rgba(244, 227, 192, 0.38) 100%);
+  border: 1.5px solid rgba(224, 152, 24, 0.72);
   box-shadow:
-    inset 0 0 0 2px rgba(248, 238, 214, 0.9),
-    inset 0 0 0 3px rgba(196, 136, 44, 0.26),
-    0 0.08em 0.22em rgba(92, 46, 16, 0.08);
+    inset 0 0 0 2px rgba(255, 248, 228, 0.92),
+    inset 0 0 0 3px rgba(224, 152, 24, 0.32),
+    0 0.08em 0.22em rgba(92, 46, 16, 0.10);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -253,7 +253,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #9e3324;
+  color: #c82323;
 }
 
 .ticket-date-row {
@@ -280,8 +280,8 @@ body {
   font-weight: 900;
   line-height: 0.92;
   letter-spacing: -0.02em;
-  color: #a83224;
-  text-shadow: 0 0.04em 0 #efd291;
+  color: #d42424;
+  text-shadow: 0 0.04em 0 #ffd76e;
 }
 
 .ticket-month {
@@ -290,7 +290,7 @@ body {
   font-size: 1.16em;
   font-weight: 700;
   line-height: 1.04;
-  color: #4a2318;
+  color: #3b180e;
 }
 
 /* Perforated admission ticket stub divider */
@@ -304,11 +304,11 @@ body {
 .ticket-perforation-line {
   flex: 1;
   height: 0;
-  border-top: 1px dashed rgba(185, 126, 38, 0.52);
+  border-top: 1px dashed rgba(214, 142, 18, 0.58);
 }
 
 .ticket-perforation-star {
-  color: #c98c2e;
+  color: #e09612;
   font-size: 0.54em;
   line-height: 1;
 }
@@ -361,7 +361,7 @@ body {
 .ticket-label-icon {
   width: 1.15em;
   height: 1.15em;
-  color: #a83224;
+  color: #c82323;
   flex-shrink: 0;
 }
 
@@ -371,7 +371,7 @@ body {
   font-size: 1.42em;
   font-weight: 800;
   line-height: 1.02;
-  color: #4a2318;
+  color: #3b180e;
 }
 
 .ticket-time span {
@@ -386,7 +386,7 @@ body {
   font-size: 1.02em;
   font-weight: 700;
   line-height: 1.12;
-  color: #4a2318;
+  color: #3b180e;
 }
 
 .ticket-footer {
@@ -628,8 +628,8 @@ body {
   min-height: 56px;
   padding: 15px 26px;
   border-radius: 999px;
-  border: 2px solid #ffe79e;
-  background: linear-gradient(135deg, #d1402e 0%, #a8281c 58%, #881c13 100%);
+  border: 2px solid #ffea94;
+  background: linear-gradient(135deg, #ee362a 0%, #c81e22 58%, #9b1419 100%);
   color: #fffaf0;
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -695,8 +695,8 @@ body {
   min-height: 56px;
   padding: 15px 28px;
   border-radius: 999px;
-  border: 2px solid #fff0b8;
-  background: linear-gradient(135deg, #c93a2b 0%, #b0281c 45%, #d68a24 100%);
+  border: 2px solid #fff2a6;
+  background: linear-gradient(135deg, #ef2f35 0%, #d91e2b 45%, #f59e0b 100%);
   color: #fffdf7;
   font-family: var(--font-display);
   font-size: 1.24rem;
@@ -781,8 +781,8 @@ body {
   min-height: 52px;
   padding: 12px 18px;
   font-size: 1.02rem;
-  border: 2px solid #fff4c8;
-  background: linear-gradient(135deg, #ffe799 0%, #efb43d 58%, #da8e1d 100%);
+  border: 2px solid #fff7c2;
+  background: linear-gradient(135deg, #fff099 0%, #ffbe2e 55%, #f08b0c 100%);
   color: #3a1708;
   box-shadow:
     0 8px 20px rgba(0, 0, 0, 0.50),
