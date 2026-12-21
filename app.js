@@ -13,7 +13,7 @@
     dadPhone: '' // TODO: Agrega aquí el WhatsApp del papá con indicativo (ej. '573001234567')
   };
 
-  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=6';
+  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=7';
   var STORY_VIDEO_SRC = 'story.mp4' + CACHE_QS;
   var BG_MUSIC_SRC = 'bg-music.mp3' + CACHE_QS;
   var COVER_IMG_SRC = 'cover.jpg' + CACHE_QS;
@@ -100,8 +100,7 @@
     seekTargetIndex: null,
     syncRaf: null,
     toastTimer: null,
-    videoBlobUrl: null,
-    audioBlobUrl: null
+    videoBlobUrl: null
   };
 
   /* -------------------- Configure Contact Links -------------------- */
@@ -325,6 +324,9 @@
 
   function startBgMusic(resetToStart) {
     if (!bgMusic) return;
+    if (!bgMusic.getAttribute('src')) {
+      bgMusic.src = BG_MUSIC_SRC;
+    }
     bgMusic.volume = BG_MUSIC_VOLUME;
     bgMusic.muted = state.isMuted;
     if (resetToStart) {
@@ -333,14 +335,31 @@
       } catch (e) {}
     }
     if (bgMusic.paused) {
-      var p = bgMusic.play();
+      var p;
+      try {
+        p = bgMusic.play();
+      } catch (e) {
+        p = Promise.reject(e);
+      }
       if (p && typeof p.catch === 'function') {
         p.catch(function (err) {
-          if (!state.isMuted && err && err.name === 'NotAllowedError') {
+          var name = err && err.name;
+          if (!state.isMuted && name === 'NotAllowedError') {
             state.isMuted = true;
             bgMusic.muted = true;
             updateMuteUI();
             showToast('Música silenciada — toca el icono de sonido para activar');
+          } else if (!state.isMuted && state.started && (name === 'AbortError' || name === 'NotSupportedError')) {
+            var retryOnce = function () {
+              bgMusic.removeEventListener('canplay', retryOnce);
+              if (!state.isMuted && state.started && bgMusic.paused) {
+                try {
+                  var r = bgMusic.play();
+                  if (r && typeof r.catch === 'function') r.catch(function () {});
+                } catch (e) {}
+              }
+            };
+            bgMusic.addEventListener('canplay', retryOnce);
           }
         });
       }
@@ -506,10 +525,6 @@
       URL.revokeObjectURL(state.videoBlobUrl);
       state.videoBlobUrl = null;
     }
-    if (state.audioBlobUrl) {
-      URL.revokeObjectURL(state.audioBlobUrl);
-      state.audioBlobUrl = null;
-    }
   }
 
   function preloadExperience() {
@@ -622,16 +637,25 @@
     var audioTask = fetchWithProgress(BG_MUSIC_SRC, 'audio/mpeg', AUDIO_ESTIMATED_BYTES, function (ratio) {
       buckets.audio = ratio;
       updateProgress();
-    }).then(function (blob) {
+    }).then(function () {
+      // iOS Safari / AVFoundation requires a direct HTTP URL with range support (not blob:)
       if (bgMusic) {
-        state.audioBlobUrl = URL.createObjectURL(blob);
-        bgMusic.src = state.audioBlobUrl;
-        bgMusic.load();
+        if (bgMusic.getAttribute('src') !== BG_MUSIC_SRC) {
+          bgMusic.src = BG_MUSIC_SRC;
+        }
+        if (bgMusic.readyState === 0) {
+          bgMusic.load();
+        }
+        return waitForMediaReady(bgMusic, 1000);
       }
     }).catch(function () {
       if (bgMusic) {
-        bgMusic.src = BG_MUSIC_SRC;
-        bgMusic.load();
+        if (bgMusic.getAttribute('src') !== BG_MUSIC_SRC) {
+          bgMusic.src = BG_MUSIC_SRC;
+        }
+        if (bgMusic.readyState === 0) {
+          bgMusic.load();
+        }
       }
       buckets.audio = 1;
       updateProgress();
@@ -760,6 +784,7 @@
   function playStoryVideo() {
     if (!storyVideo) return;
     // Video audio is always muted — only background MP3 plays
+    storyVideo.defaultMuted = true;
     storyVideo.muted = true;
     storyVideo.volume = 0;
 
@@ -862,6 +887,7 @@
 
   /* -------------------- Video Events -------------------- */
   if (storyVideo) {
+    storyVideo.defaultMuted = true;
     storyVideo.muted = true;
     storyVideo.volume = 0;
 
@@ -1010,7 +1036,12 @@
   });
 
   if (btnViewInvitation) {
-    btnViewInvitation.addEventListener('click', continueFromScene4);
+    btnViewInvitation.addEventListener('click', function () {
+      if (!state.isMuted && bgMusic && bgMusic.paused) {
+        startBgMusic(false);
+      }
+      continueFromScene4();
+    });
   }
 
   btnReplayAll.addEventListener('click', function () {
@@ -1024,6 +1055,9 @@
       if (!state.ready) return;
       var target = parseInt(dot.getAttribute('data-scene'), 10);
       if (!isNaN(target)) {
+        if (!state.isMuted && bgMusic && bgMusic.paused) {
+          startBgMusic(false);
+        }
         goToScene(target, { triggerSparkles: true });
       }
     });
@@ -1137,6 +1171,9 @@
   // Init
   configureLinks();
   if (bgMusic) {
+    if (window.location.protocol === 'file:' || bgMusic.getAttribute('src') !== BG_MUSIC_SRC) {
+      bgMusic.src = BG_MUSIC_SRC;
+    }
     bgMusic.volume = BG_MUSIC_VOLUME;
   }
   updateMuteUI();
