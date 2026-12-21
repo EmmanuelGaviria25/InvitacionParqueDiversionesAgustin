@@ -13,7 +13,7 @@
     dadPhone: '' // TODO: Agrega aquí el WhatsApp del papá con indicativo (ej. '573001234567')
   };
 
-  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=3';
+  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=4';
   var STORY_VIDEO_SRC = 'story.mp4' + CACHE_QS;
   var BG_MUSIC_SRC = 'bg-music.mp3' + CACHE_QS;
   var COVER_IMG_SRC = 'cover.jpg' + CACHE_QS;
@@ -23,16 +23,14 @@
   var AUDIO_ESTIMATED_BYTES = 2307177;
 
   var SCENES = [
-    { index: 0, start: 0.0, end: 4.0, title: 'Se abre el telón' },
-    { index: 1, start: 4.0, end: 7.0, title: 'Bienvenidos al parque' },
-    { index: 2, start: 7.0, end: 15.0, title: 'Entrada al parque' },
-    { index: 3, start: 15.0, end: 25.0, title: 'Plaza de diversiones', loop: true },
-    { index: 4, start: 25.0, end: 33.0, title: 'El boleto mágico' },
-    { index: 5, start: 33.0, end: 41.0, title: 'Invitación', loop: true }
+    { index: 0, start: 0.0, end: 7.0, title: 'Bienvenidos al parque' },
+    { index: 1, start: 7.0, end: 25.0, loopStart: 15.0, title: 'El parque de diversiones' },
+    { index: 2, start: 25.0, end: 41.0, loopStart: 33.0, title: 'Invitación' }
   ];
 
-  // Momentos exactos en story.mp4 dentro de la Escena 5 (25.0s - 33.0s)
-  var TICKET_REVEAL_TIME = 28.45;
+  // Momentos clave dentro de story.mp4
+  var PARK_CTA_TIME = 15.0;       // Inicio del bucle en la plaza -> aparece "Ver invitación"
+  var TICKET_REVEAL_TIME = 28.45; // Boleto abierto -> aparece la info del tiquete
   var FINAL_HUD_REVEAL_TIME = 29.2;
 
   var WA_MESSAGE = encodeURIComponent(
@@ -96,6 +94,7 @@
     currentIndex: 0,
     maxReached: 0,
     inParkLoop: false,
+    parkCtaVisible: false,
     ticketVisible: false,
     finalHudVisible: false,
     isMuted: false,
@@ -420,7 +419,6 @@
   function updateHud() {
     var idx = state.currentIndex;
     var isFinal = idx === SCENES.length - 1;
-    var isScene4 = idx === 3;
 
     dots.forEach(function (dot, i) {
       dot.classList.toggle('is-active', i === idx);
@@ -435,7 +433,7 @@
     sceneCounter.textContent = isFinal ? 'Invitación' : (idx + 1) + ' / ' + SCENES.length;
 
     if (scene4Cta) {
-      scene4Cta.hidden = !(state.started && isScene4 && state.inParkLoop);
+      scene4Cta.hidden = !(state.started && idx === 1 && state.inParkLoop && state.parkCtaVisible);
     }
 
     if (state.finalHudVisible) {
@@ -738,18 +736,18 @@
 
     var currentT = storyVideo.currentTime || 0;
 
-    // 1. Guard loop wraps FIRST so playback never spills past Scene 4 or Scene 6
-    if (state.inParkLoop && currentT >= SCENES[3].end - 0.08) {
+    // 1. Guard loop wraps FIRST so playback never spills past Scene 2 (clips 3-4) or Scene 3 (clips 5-6)
+    if (state.inParkLoop && currentT >= SCENES[1].end - 0.08) {
       try {
-        storyVideo.currentTime = SCENES[3].start;
+        storyVideo.currentTime = SCENES[1].loopStart;
       } catch (e) {}
       if (storyVideo.paused) playStoryVideo();
       return;
     }
 
-    if (state.currentIndex === 5 && currentT >= SCENES[5].end - 0.08) {
+    if (state.currentIndex === 2 && currentT >= SCENES[2].end - 0.08) {
       try {
-        storyVideo.currentTime = SCENES[5].start;
+        storyVideo.currentTime = SCENES[2].loopStart;
       } catch (e) {}
       if (storyVideo.paused) playStoryVideo();
       return;
@@ -773,27 +771,34 @@
       if (detected > state.maxReached) {
         state.maxReached = detected;
       }
-      if (detected === 3) {
+      if (detected === 1) {
         state.inParkLoop = true;
       }
       hudDirty = true;
 
-      if (sparkleCanvasReady() && detected !== 4) {
+      if (sparkleCanvasReady() && detected !== 2) {
         SparkleEngine.spawnBurst(
           stage.clientWidth * 0.5,
           stage.clientHeight * 0.45,
-          detected === 5 ? 30 : 20
+          20
         );
       }
     }
 
-    // 4. Sync ticket card & final bottom HUD reveal during Scenes 5 & 6
-    var shouldShowTicket = state.currentIndex === 5 || (state.currentIndex === 4 && currentT >= TICKET_REVEAL_TIME);
+    // 4. Sync "Ver invitación" CTA once Chapter 2 reaches the park loop (15s)
+    var shouldShowParkCta = state.currentIndex === 1 && state.inParkLoop && currentT >= PARK_CTA_TIME;
+    if (shouldShowParkCta !== state.parkCtaVisible) {
+      state.parkCtaVisible = shouldShowParkCta;
+      hudDirty = true;
+    }
+
+    // 5. Sync ticket card & final bottom HUD reveal during Chapter 3 (clips 5-6)
+    var shouldShowTicket = state.currentIndex === 2 && currentT >= TICKET_REVEAL_TIME;
     if (shouldShowTicket !== state.ticketVisible) {
       setTicketVisible(shouldShowTicket);
     }
 
-    var shouldShowFinalHud = state.currentIndex === 5 || (state.currentIndex === 4 && currentT >= FINAL_HUD_REVEAL_TIME);
+    var shouldShowFinalHud = state.currentIndex === 2 && currentT >= FINAL_HUD_REVEAL_TIME;
     if (shouldShowFinalHud !== state.finalHudVisible) {
       state.finalHudVisible = shouldShowFinalHud;
       hudDirty = true;
@@ -852,21 +857,14 @@
     var targetTime = SCENES[targetIndex].start;
     state.seekTargetIndex = targetIndex;
     state.currentIndex = targetIndex;
-    state.inParkLoop = targetIndex === 3;
+    state.inParkLoop = targetIndex === 1;
+    state.parkCtaVisible = false;
     if (targetIndex > state.maxReached) {
       state.maxReached = targetIndex;
     }
 
-    if (targetIndex < 4) {
-      setTicketVisible(false);
-      state.finalHudVisible = false;
-    } else if (targetIndex === 4) {
-      setTicketVisible(false);
-      state.finalHudVisible = false;
-    } else {
-      setTicketVisible(true);
-      state.finalHudVisible = true;
-    }
+    setTicketVisible(false);
+    state.finalHudVisible = false;
 
     updateHud();
 
@@ -888,7 +886,7 @@
       SparkleEngine.spawnBurst(
         stage.clientWidth * 0.5,
         stage.clientHeight * 0.46,
-        targetIndex === 5 ? 32 : 22
+        targetIndex === 2 ? 28 : 20
       );
     }
   }
@@ -896,8 +894,9 @@
   function continueFromScene4() {
     if (!state.ready) return;
     state.inParkLoop = false;
+    state.parkCtaVisible = false;
     if (scene4Cta) scene4Cta.hidden = true;
-    goToScene(4, { triggerSparkles: true });
+    goToScene(2, { triggerSparkles: true });
   }
 
   function nextScene() {
@@ -906,7 +905,7 @@
       goToScene(0, { triggerSparkles: true });
       return;
     }
-    if (state.currentIndex === 3) {
+    if (state.currentIndex === 1) {
       continueFromScene4();
       return;
     }
@@ -976,15 +975,16 @@
     });
 
     storyVideo.addEventListener('ended', function () {
-      // Seamless loop fallback for Scene 6 end
+      // Seamless loop fallback for Chapter 3 (clip 6) end
       if (state.started) {
-        state.currentIndex = 5;
+        state.currentIndex = 2;
         state.inParkLoop = false;
+        state.parkCtaVisible = false;
         setTicketVisible(true);
         state.finalHudVisible = true;
         updateHud();
         try {
-          storyVideo.currentTime = SCENES[5].start;
+          storyVideo.currentTime = SCENES[2].loopStart;
         } catch (e) {}
         playStoryVideo();
         startTimelineSync();
