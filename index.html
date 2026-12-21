@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1c1326">
+  <meta name="theme-color" content="#0f2547">
   <title>Parque de Diversiones de Agustín — Primer Añito</title>
   <meta name="description" content="¡Estás invitado al Primer Añito de Agustín! Entra al Parque de Diversiones para descubrir la fecha, hora y lugar de la celebración.">
   <link rel="canonical" href="https://emmanuelgaviria25.github.io/InvitacionParqueDiversionesAgustin/">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png">
   <link rel="preload" as="image" href="cover.jpg">
-  <link rel="preload" as="image" href="logo.png?v=1">
+  <link rel="preload" as="image" href="logo.png?v=2">
   <link itemprop="thumbnailUrl" href="https://emmanuelgaviria25.github.io/InvitacionParqueDiversionesAgustin/og-preview.jpg">
 
   <!-- Open Graph / WhatsApp / Facebook -->
@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Fredoka:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
   <div id="ambient-bg" aria-hidden="true">
@@ -67,72 +67,6 @@
         >
       </div>
 
-      <!-- Ticket Invitation Content overlaid precisely inside the cream ticket frame in Scenes 5 & 6 -->
-      <div id="ticket-overlay" class="ticket-overlay" aria-hidden="true">
-        <div class="ticket-content">
-          <div class="ticket-header">
-            <p class="ticket-eyebrow">
-              <span class="ticket-eyebrow-diamond" aria-hidden="true">✦</span>
-              <span>Primer Añito</span>
-              <span class="ticket-eyebrow-diamond" aria-hidden="true">✦</span>
-            </p>
-            <p class="ticket-name">Agustín</p>
-          </div>
-
-          <!-- Centerpiece Vintage Date Stamp -->
-          <div class="ticket-date-card">
-            <p class="ticket-weekday">Domingo</p>
-            <div class="ticket-date-row">
-              <svg class="ticket-star" viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M16 2 L19.4 12.6 L30 16 L19.4 19.4 L16 30 L12.6 19.4 L2 16 L12.6 12.6 Z" fill="#ffb81c" stroke="#b86a00" stroke-width="1.2" stroke-linejoin="round"/>
-              </svg>
-              <span class="ticket-day">27</span>
-              <svg class="ticket-star ticket-star-right" viewBox="0 0 32 32" aria-hidden="true">
-                <path d="M16 2 L19.4 12.6 L30 16 L19.4 19.4 L16 30 L12.6 19.4 L2 16 L12.6 12.6 Z" fill="#ffb81c" stroke="#b86a00" stroke-width="1.2" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <p class="ticket-month">Diciembre</p>
-          </div>
-
-          <!-- Perforated Ticket Stub Rule -->
-          <div class="ticket-perforation" aria-hidden="true">
-            <span class="ticket-perforation-line"></span>
-            <span class="ticket-perforation-star">✦</span>
-            <span class="ticket-perforation-line"></span>
-          </div>
-
-          <!-- HORA -->
-          <div class="ticket-meta-block">
-            <div class="ticket-label">
-              <span class="ticket-label-inner">
-                <svg class="ticket-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"/>
-                  <polyline points="12 7 12 12 15.5 14"/>
-                </svg>
-                <span>Hora</span>
-              </span>
-            </div>
-            <p class="ticket-time">3:00 <span>pm</span></p>
-          </div>
-
-          <!-- LUGAR -->
-          <div class="ticket-meta-block">
-            <div class="ticket-label">
-              <span class="ticket-label-inner">
-                <svg class="ticket-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                  <circle cx="12" cy="10" r="3"/>
-                </svg>
-                <span>Lugar</span>
-              </span>
-            </div>
-            <p class="ticket-place">Parcela<br>de los abuelos</p>
-          </div>
-
-          <p class="ticket-footer">✦ ¡Te esperamos! ✦</p>
-        </div>
-      </div>
-
       <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
 
       <div id="scene-loader" class="scene-loader" hidden aria-hidden="true">
@@ -147,8 +81,8 @@
         <div class="hud-left">
           <div id="scene-dots" class="scene-dots" role="navigation" aria-label="Escenas de la invitación">
             <button type="button" class="scene-dot is-active" data-scene="0" aria-label="Escena 1: Bienvenidos al parque" aria-current="step">1</button>
-            <button type="button" class="scene-dot" data-scene="1" aria-label="Escena 2: El parque de diversiones">2</button>
-            <button type="button" class="scene-dot" data-scene="2" aria-label="Escena 3: La invitación">3</button>
+            <button type="button" id="btn-sc2" class="scene-dot" data-scene="1" aria-label="Escena 2: El parque de diversiones">2</button>
+            <button type="button" id="btn-sc3" class="scene-dot" data-scene="2" aria-label="Escena 3: La invitación VIP">3</button>
           </div>
           <span id="scene-counter" class="scene-counter">1 / 3</span>
         </div>
@@ -200,7 +134,7 @@
         </div>
       </div>
 
-      <!-- Scene 4 Loop CTA: "Ver invitación" -->
+      <!-- Scene 3 Loop CTA: "Ver invitación" -->
       <div id="scene4-cta" class="scene4-cta" hidden>
         <button type="button" id="btn-view-invitation" class="btn-view-invitation">
           <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -216,7 +150,7 @@
         </button>
       </div>
 
-      <!-- Final Actions HUD shown once ticket reveals in Scenes 5 & 6 -->
+      <!-- Final Actions HUD shown once VIP ticket reveals in Scene 3 -->
       <footer id="bottom-hud" class="bottom-hud" hidden>
         <div id="final-actions" class="final-actions-pair">
           <button type="button" id="btn-rsvp" class="btn-final-primary">
@@ -353,7 +287,7 @@
           <div class="preloader-emblem" aria-hidden="true">
             <div class="preloader-ring preloader-ring-outer"></div>
             <div class="preloader-ring preloader-ring-inner"></div>
-            <img class="preloader-logo" src="logo.png?v=1" alt="" width="88" height="88">
+            <img class="preloader-logo" src="logo.png?v=2" alt="" width="88" height="88">
           </div>
           <p class="preloader-eyebrow">Primer Añito</p>
           <h1 class="preloader-title">Parque de Diversiones<br>de Agustín</h1>
@@ -373,6 +307,6 @@
   </main>
 
   <audio id="bg-music" preload="auto" loop></audio>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

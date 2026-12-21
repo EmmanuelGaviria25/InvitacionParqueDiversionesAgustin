@@ -13,25 +13,24 @@
     dadPhone: '' // TODO: Agrega aquí el WhatsApp del papá con indicativo (ej. '573001234567')
   };
 
-  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=4';
+  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=5';
   var STORY_VIDEO_SRC = 'story.mp4' + CACHE_QS;
   var BG_MUSIC_SRC = 'bg-music.mp3' + CACHE_QS;
   var COVER_IMG_SRC = 'cover.jpg' + CACHE_QS;
 
   // Pesos exactos generados en disco
-  var VIDEO_ESTIMATED_BYTES = 15538507;
+  var VIDEO_ESTIMATED_BYTES = 13879849;
   var AUDIO_ESTIMATED_BYTES = 2307177;
 
   var SCENES = [
-    { index: 0, start: 0.0, end: 7.0, title: 'Bienvenidos al parque' },
-    { index: 1, start: 7.0, end: 25.0, loopStart: 15.0, title: 'El parque de diversiones' },
-    { index: 2, start: 25.0, end: 41.0, loopStart: 33.0, title: 'Invitación' }
+    { index: 0, start: 0.0,  end: 4.0,  title: 'Bienvenidos al parque' },
+    { index: 1, start: 4.0,  end: 16.0, loopStart: 8.0,  title: 'El parque de diversiones' },
+    { index: 2, start: 16.0, end: 26.0, loopStart: 20.0, title: 'Invitación' }
   ];
 
   // Momentos clave dentro de story.mp4
-  var PARK_CTA_TIME = 15.0;       // Inicio del bucle en la plaza -> aparece "Ver invitación"
-  var TICKET_REVEAL_TIME = 28.45; // Boleto abierto -> aparece la info del tiquete
-  var FINAL_HUD_REVEAL_TIME = 29.2;
+  var PARK_CTA_TIME = 8.0;          // Inicio del bucle en el parque (clip 3) -> aparece "Ver invitación"
+  var FINAL_HUD_REVEAL_TIME = 18.2; // Entrada VIP terminada de aterrizar (clip 4) -> aparecen los botones finales
 
   var WA_MESSAGE = encodeURIComponent(
     '¡Hola! Confirmo mi asistencia al Primer Añito de Agustín en el Parque de Diversiones 🎡🎉'
@@ -49,14 +48,12 @@
   ].join('\n');
 
   var BG_MUSIC_VOLUME = 0.42;
-  var VIDEO_ASPECT = 9 / 16;
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* -------------------- DOM Refs -------------------- */
   var stage = document.getElementById('stage');
   var storyVideo = document.getElementById('story-video');
   var coverPoster = document.getElementById('cover-poster');
-  var ticketOverlay = document.getElementById('ticket-overlay');
   var bgMusic = document.getElementById('bg-music');
   var dots = Array.prototype.slice.call(document.querySelectorAll('#scene-dots .scene-dot'));
   var sceneCounter = document.getElementById('scene-counter');
@@ -95,7 +92,6 @@
     maxReached: 0,
     inParkLoop: false,
     parkCtaVisible: false,
-    ticketVisible: false,
     finalHudVisible: false,
     isMuted: false,
     cleanView: false,
@@ -309,48 +305,6 @@
     };
   })();
 
-  /* -------------------- Ticket Overlay Geometry Alignment -------------------- */
-  function syncTicketOverlayBounds() {
-    if (!stage || !storyVideo || !ticketOverlay) return;
-    var cw = stage.clientWidth;
-    var ch = stage.clientHeight;
-    if (cw <= 0 || ch <= 0) return;
-
-    var containerAspect = cw / ch;
-    var fit = window.getComputedStyle(storyVideo).objectFit || 'cover';
-    var rw, rh, ox, oy;
-
-    if (fit === 'contain') {
-      if (containerAspect > VIDEO_ASPECT) {
-        rh = ch;
-        rw = ch * VIDEO_ASPECT;
-      } else {
-        rw = cw;
-        rh = cw / VIDEO_ASPECT;
-      }
-    } else {
-      // cover
-      if (containerAspect > VIDEO_ASPECT) {
-        rw = cw;
-        rh = cw / VIDEO_ASPECT;
-      } else {
-        rh = ch;
-        rw = ch * VIDEO_ASPECT;
-      }
-    }
-
-    ox = (cw - rw) * 0.5;
-    oy = (ch - rh) * 0.5;
-
-    // Cream interior measured from frame 0 of Scene 6 (720x1280):
-    // x: ~25.7%..74.2% (narrower at ornate corners ~32.4%..67.5%), y: ~26.6%..73.8%
-    ticketOverlay.style.left = (ox + rw * 0.268) + 'px';
-    ticketOverlay.style.top = (oy + rh * 0.270) + 'px';
-    ticketOverlay.style.width = (rw * 0.464) + 'px';
-    ticketOverlay.style.height = (rh * 0.458) + 'px';
-    ticketOverlay.style.fontSize = Math.max(9.5, rw * 0.0355).toFixed(2) + 'px';
-  }
-
   /* -------------------- UI Helpers -------------------- */
   function showToast(message) {
     if (!toastEl) return;
@@ -398,22 +352,6 @@
     stage.classList.toggle('clean-view', enabled);
     btnCleanView.setAttribute('aria-pressed', enabled ? 'true' : 'false');
     btnRestoreHud.hidden = !enabled;
-  }
-
-  function setTicketVisible(visible) {
-    if (state.ticketVisible === visible) return;
-    state.ticketVisible = visible;
-    if (visible) {
-      syncTicketOverlayBounds();
-      ticketOverlay.classList.add('is-visible');
-      ticketOverlay.setAttribute('aria-hidden', 'false');
-      if (sparkleCanvasReady()) {
-        SparkleEngine.spawnBurst(stage.clientWidth * 0.5, stage.clientHeight * 0.44, 34);
-      }
-    } else {
-      ticketOverlay.classList.remove('is-visible');
-      ticketOverlay.setAttribute('aria-hidden', 'true');
-    }
   }
 
   function updateHud() {
@@ -622,7 +560,6 @@
       buckets.fonts = 1;
       updateProgress('¡Todo listo!');
       state.ready = true;
-      syncTicketOverlayBounds();
 
       window.setTimeout(function () {
         preloader.classList.add('is-hidden');
@@ -785,23 +722,21 @@
       }
     }
 
-    // 4. Sync "Ver invitación" CTA once Chapter 2 reaches the park loop (15s)
+    // 4. Sync "Ver invitación" CTA once Chapter 2 reaches the park loop (8.0s)
     var shouldShowParkCta = state.currentIndex === 1 && state.inParkLoop && currentT >= PARK_CTA_TIME;
     if (shouldShowParkCta !== state.parkCtaVisible) {
       state.parkCtaVisible = shouldShowParkCta;
       hudDirty = true;
     }
 
-    // 5. Sync ticket card & final bottom HUD reveal during Chapter 3 (clips 5-6)
-    var shouldShowTicket = state.currentIndex === 2 && currentT >= TICKET_REVEAL_TIME;
-    if (shouldShowTicket !== state.ticketVisible) {
-      setTicketVisible(shouldShowTicket);
-    }
-
+    // 5. Sync final bottom HUD & clean-view button once VIP ticket lands (18.2s)
     var shouldShowFinalHud = state.currentIndex === 2 && currentT >= FINAL_HUD_REVEAL_TIME;
     if (shouldShowFinalHud !== state.finalHudVisible) {
       state.finalHudVisible = shouldShowFinalHud;
       hudDirty = true;
+      if (shouldShowFinalHud && sparkleCanvasReady()) {
+        SparkleEngine.spawnBurst(stage.clientWidth * 0.5, stage.clientHeight * 0.42, 34);
+      }
     }
 
     if (hudDirty) {
@@ -863,7 +798,6 @@
       state.maxReached = targetIndex;
     }
 
-    setTicketVisible(false);
     state.finalHudVisible = false;
 
     updateHud();
@@ -932,7 +866,6 @@
     storyVideo.volume = 0;
 
     storyVideo.addEventListener('loadedmetadata', function () {
-      syncTicketOverlayBounds();
       if (state.pendingSeekTime !== null) {
         var seekTo = state.pendingSeekTime;
         state.pendingSeekTime = null;
@@ -980,7 +913,6 @@
         state.currentIndex = 2;
         state.inParkLoop = false;
         state.parkCtaVisible = false;
-        setTicketVisible(true);
         state.finalHudVisible = true;
         updateHud();
         try {
@@ -1200,10 +1132,6 @@
     }
   });
 
-  window.addEventListener('resize', syncTicketOverlayBounds);
-  window.addEventListener('orientationchange', function () {
-    window.setTimeout(syncTicketOverlayBounds, 120);
-  });
   window.addEventListener('pagehide', revokeBlobUrls);
 
   // Init
@@ -1213,7 +1141,6 @@
   }
   updateMuteUI();
   updateHud();
-  syncTicketOverlayBounds();
   SparkleEngine.start();
   preloadExperience();
 })();
