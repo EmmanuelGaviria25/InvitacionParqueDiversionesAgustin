@@ -37,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Fredoka:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <div id="ambient-bg" aria-hidden="true">
@@ -77,107 +77,59 @@
               <span class="ticket-eyebrow-diamond" aria-hidden="true">✦</span>
             </p>
             <p class="ticket-name">Agustín</p>
-            <div class="ticket-divider" aria-hidden="true">
-              <span class="ticket-divider-line"></span>
-              <span class="ticket-divider-diamond">◆</span>
-              <span class="ticket-divider-line"></span>
-            </div>
           </div>
 
-          <!-- FECHA -->
-          <div class="ticket-block">
-            <div class="ticket-ribbon">
-              <svg viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="ribTerracotta" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#c84432"/>
-                    <stop offset="55%" stop-color="#a32b1e"/>
-                    <stop offset="100%" stop-color="#7f1d14"/>
-                  </linearGradient>
-                </defs>
-                <!-- Left tail -->
-                <path d="M4 22 L38 14 L34 44 L2 48 L12 34 Z" fill="#751a12" stroke="#4f1810" stroke-width="2.4" stroke-linejoin="round"/>
-                <!-- Right tail -->
-                <path d="M216 22 L182 14 L186 44 L218 48 L208 34 Z" fill="#751a12" stroke="#4f1810" stroke-width="2.4" stroke-linejoin="round"/>
-                <!-- Main curved banner -->
-                <path d="M26 14 Q110 -2 194 14 L189 44 Q110 29 31 44 Z" fill="url(#ribTerracotta)" stroke="#4f1810" stroke-width="2.6" stroke-linejoin="round"/>
-                <!-- Warm cream highlight shine -->
-                <path d="M36 16 Q110 2 184 16" fill="none" stroke="rgba(255,241,198,0.48)" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-              <span class="ticket-ribbon-text">Fecha</span>
-            </div>
-
+          <!-- Centerpiece Vintage Date Stamp -->
+          <div class="ticket-date-card">
+            <p class="ticket-weekday">Domingo</p>
             <div class="ticket-date-row">
-              <svg class="ticket-star" viewBox="0 0 64 64" aria-hidden="true">
-                <defs>
-                  <linearGradient id="starGoldL" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#ffe391"/>
-                    <stop offset="55%" stop-color="#df9d33"/>
-                    <stop offset="100%" stop-color="#b97517"/>
-                  </linearGradient>
-                </defs>
-                <path d="M32 6 L39.8 22.4 L57.8 24.8 L44.6 37.4 L47.9 55.2 L32 46.6 L16.1 55.2 L19.4 37.4 L6.2 24.8 L24.2 22.4 Z" fill="url(#starGoldL)" stroke="#6b3e0d" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M22 25 L30 14" stroke="rgba(255,248,220,0.72)" stroke-width="2.6" stroke-linecap="round"/>
+              <svg class="ticket-star" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2 L19.4 12.6 L30 16 L19.4 19.4 L16 30 L12.6 19.4 L2 16 L12.6 12.6 Z" fill="#d6982e" stroke="#9a6318" stroke-width="1.2" stroke-linejoin="round"/>
               </svg>
               <span class="ticket-day">27</span>
-              <svg class="ticket-star ticket-star-right" viewBox="0 0 64 64" aria-hidden="true">
-                <defs>
-                  <linearGradient id="starGoldR" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#ffe391"/>
-                    <stop offset="55%" stop-color="#df9d33"/>
-                    <stop offset="100%" stop-color="#b97517"/>
-                  </linearGradient>
-                </defs>
-                <path d="M32 6 L39.8 22.4 L57.8 24.8 L44.6 37.4 L47.9 55.2 L32 46.6 L16.1 55.2 L19.4 37.4 L6.2 24.8 L24.2 22.4 Z" fill="url(#starGoldR)" stroke="#6b3e0d" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M22 25 L30 14" stroke="rgba(255,248,220,0.72)" stroke-width="2.6" stroke-linecap="round"/>
+              <svg class="ticket-star ticket-star-right" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2 L19.4 12.6 L30 16 L19.4 19.4 L16 30 L12.6 19.4 L2 16 L12.6 12.6 Z" fill="#d6982e" stroke="#9a6318" stroke-width="1.2" stroke-linejoin="round"/>
               </svg>
             </div>
             <p class="ticket-month">Diciembre</p>
           </div>
 
+          <!-- Perforated Ticket Stub Rule -->
+          <div class="ticket-perforation" aria-hidden="true">
+            <span class="ticket-perforation-line"></span>
+            <span class="ticket-perforation-star">✦</span>
+            <span class="ticket-perforation-line"></span>
+          </div>
+
           <!-- HORA -->
-          <div class="ticket-block">
-            <div class="ticket-ribbon">
-              <svg viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="ribTeal" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#5c93a3"/>
-                    <stop offset="55%" stop-color="#3f7080"/>
-                    <stop offset="100%" stop-color="#2d5461"/>
-                  </linearGradient>
-                </defs>
-                <path d="M4 22 L38 14 L34 44 L2 48 L12 34 Z" fill="#264854" stroke="#1f3a44" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M216 22 L182 14 L186 44 L218 48 L208 34 Z" fill="#264854" stroke="#1f3a44" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M26 14 Q110 -2 194 14 L189 44 Q110 29 31 44 Z" fill="url(#ribTeal)" stroke="#1f3a44" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M36 16 Q110 2 184 16" fill="none" stroke="rgba(255,248,224,0.44)" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-              <span class="ticket-ribbon-text">Hora</span>
+          <div class="ticket-meta-block">
+            <div class="ticket-label">
+              <span class="ticket-label-inner">
+                <svg class="ticket-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <polyline points="12 7 12 12 15.5 14"/>
+                </svg>
+                <span>Hora</span>
+              </span>
             </div>
             <p class="ticket-time">3:00 <span>pm</span></p>
           </div>
 
           <!-- LUGAR -->
-          <div class="ticket-block">
-            <div class="ticket-ribbon">
-              <svg viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="ribSage" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#789652"/>
-                    <stop offset="55%" stop-color="#577337"/>
-                    <stop offset="100%" stop-color="#3f5725"/>
-                  </linearGradient>
-                </defs>
-                <path d="M4 22 L38 14 L34 44 L2 48 L12 34 Z" fill="#364b20" stroke="#283816" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M216 22 L182 14 L186 44 L218 48 L208 34 Z" fill="#364b20" stroke="#283816" stroke-width="2.4" stroke-linejoin="round"/>
-                <path d="M26 14 Q110 -2 194 14 L189 44 Q110 29 31 44 Z" fill="url(#ribSage)" stroke="#283816" stroke-width="2.6" stroke-linejoin="round"/>
-                <path d="M36 16 Q110 2 184 16" fill="none" stroke="rgba(255,248,224,0.44)" stroke-width="2.2" stroke-linecap="round"/>
-              </svg>
-              <span class="ticket-ribbon-text">Lugar</span>
+          <div class="ticket-meta-block">
+            <div class="ticket-label">
+              <span class="ticket-label-inner">
+                <svg class="ticket-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Lugar</span>
+              </span>
             </div>
             <p class="ticket-place">Parcela<br>de los abuelos</p>
           </div>
 
-          <p class="ticket-footer">★ ¡Te esperamos! ★</p>
+          <p class="ticket-footer">✦ ¡Te esperamos! ✦</p>
         </div>
       </div>
 
