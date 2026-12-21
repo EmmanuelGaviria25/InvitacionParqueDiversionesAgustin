@@ -14,7 +14,6 @@ Invitación web interactiva y mobile-first en formato vertical (`9:16`) para cel
 Al inicio de [app.js](app.js), en `EVENT_CONFIG`:
 
 - `momPhone`: `'573218463629'` (WhatsApp de Mamá ya activo).
-- `dadPhone`: `''` (pendiente — coloca el número con indicativo, p. ej. `'573001234567'`, y el botón **Papá** se activará automáticamente).
 
 ## Cómo ejecutarlo localmente
 

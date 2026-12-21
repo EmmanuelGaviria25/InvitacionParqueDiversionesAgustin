@@ -9,8 +9,7 @@
     dateLabel: 'Domingo, 27 de Diciembre',
     timeLabel: '3:00 pm',
     placeLabel: 'Parcela de los abuelos',
-    momPhone: '573218463629', // +57 321 8463629 (confirmado)
-    dadPhone: '' // TODO: Agrega aquí el WhatsApp del papá con indicativo (ej. '573001234567')
+    momPhone: '573218463629' // +57 321 8463629 (confirmado)
   };
 
   var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=8';
@@ -73,7 +72,6 @@
   var rsvpModal = document.getElementById('rsvp-modal');
   var btnCloseModal = document.getElementById('btn-close-modal');
   var btnWaMom = document.getElementById('btn-wa-mom');
-  var btnWaDad = document.getElementById('btn-wa-dad');
   var btnCopyDetails = document.getElementById('btn-copy-details');
   var btnDownloadIcs = document.getElementById('btn-download-ics');
   var toastEl = document.getElementById('toast');
@@ -114,24 +112,6 @@
       btnWaMom.setAttribute('href', 'https://wa.me/' + momDigits + '?text=' + WA_MESSAGE);
       btnWaMom.setAttribute('target', '_blank');
       btnWaMom.setAttribute('rel', 'noopener noreferrer');
-      btnWaMom.classList.remove('is-pending');
-      btnWaMom.removeAttribute('data-pending');
-    }
-
-    var dadDigits = normalizePhone(EVENT_CONFIG.dadPhone);
-    if (btnWaDad) {
-      if (dadDigits) {
-        btnWaDad.setAttribute('href', 'https://wa.me/' + dadDigits + '?text=' + WA_MESSAGE);
-        btnWaDad.setAttribute('target', '_blank');
-        btnWaDad.setAttribute('rel', 'noopener noreferrer');
-        btnWaDad.classList.remove('is-pending');
-        btnWaDad.removeAttribute('data-pending');
-      } else {
-        btnWaDad.setAttribute('href', '#');
-        btnWaDad.removeAttribute('target');
-        btnWaDad.classList.add('is-pending');
-        btnWaDad.setAttribute('data-pending', 'true');
-      }
     }
   }
 
@@ -1089,15 +1069,6 @@
       closeModal();
     }
   });
-
-  if (btnWaDad) {
-    btnWaDad.addEventListener('click', function (e) {
-      if (btnWaDad.getAttribute('data-pending') === 'true') {
-        e.preventDefault();
-        showToast('Número de Papá pendiente por configurar');
-      }
-    });
-  }
 
   btnCopyDetails.addEventListener('click', copyInvitation);
   btnDownloadIcs.addEventListener('click', downloadICS);

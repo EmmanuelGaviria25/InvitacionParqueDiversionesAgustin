@@ -698,21 +698,6 @@ body {
   gap: 9px;
 }
 
-.modal-wa-label {
-  margin: 0;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #365078;
-}
-
-.modal-wa-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-}
-
 .modal-btn {
   display: flex;
   align-items: center;
@@ -745,12 +730,6 @@ body {
   border: 1.5px solid #165e34;
   background: linear-gradient(135deg, #279957 0%, #1c7642 100%);
   color: #ffffff;
-}
-
-.modal-btn-whatsapp.is-pending {
-  border: 1.5px dashed #7f6c58;
-  background: rgba(127, 108, 88, 0.14);
-  color: #5c4b3b;
 }
 
 .modal-btn-secondary {
