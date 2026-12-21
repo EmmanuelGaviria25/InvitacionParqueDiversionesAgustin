@@ -5,9 +5,9 @@ Invitación web interactiva y mobile-first en formato vertical (`9:16`) para cel
 ## Flujo interactivo (3 escenas)
 
 1. **Portada / Preloader**: descarga `story.mp4`, `bg-music.mp3` y recursos visuales con barra de progreso y muestra el telón cerrado con el botón **Entrar al parque**.
-2. **Escena 1 (`0s – 4s`, clip 1)**: apertura del telón (*"Parque de Diversiones de Agustín"*).
-3. **Escena 2 (`4s – 16s`, clips 2 y 3)**: transición hacia el parque y bucle continuo (`8s – 16s`) junto con el botón **Ver invitación**.
-4. **Escena 3 (`16s – 26s`, clips 4 y 5)**: al pulsar **Ver invitación**, aparece la tarjeta ilustrada **ENTRADA VIP** (*27 de Diciembre · 3:00 pm · Parcela de los abuelos*) y queda en bucle (`20s – 26s`) con los botones **Confirmar asistencia** y **Repetir**.
+2. **Escena 1 (`0s – 8s`, clips 1 y 2)**: apertura del telón (*"Parque de Diversiones de Agustín"*) y transición hacia el parque.
+3. **Escena 2 (`8s – 16s`, clip 3)**: bucle continuo del parque hasta pulsar **Ver Tiquete VIP**.
+4. **Escena 3 (`16s – 26s`, clips 4 y 5)**: al pulsar **Ver Tiquete VIP**, aparece la tarjeta ilustrada **ENTRADA VIP** (*27 de Diciembre · 3:00 pm · Parcela de los abuelos*) y queda en bucle (`20s – 26s`) con los botones **Confirmar asistencia** y **Repetir**.
 
 ## Datos configurables
 

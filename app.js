@@ -13,7 +13,7 @@
     dadPhone: '' // TODO: Agrega aquí el WhatsApp del papá con indicativo (ej. '573001234567')
   };
 
-  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=5';
+  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=6';
   var STORY_VIDEO_SRC = 'story.mp4' + CACHE_QS;
   var BG_MUSIC_SRC = 'bg-music.mp3' + CACHE_QS;
   var COVER_IMG_SRC = 'cover.jpg' + CACHE_QS;
@@ -23,13 +23,13 @@
   var AUDIO_ESTIMATED_BYTES = 2307177;
 
   var SCENES = [
-    { index: 0, start: 0.0,  end: 4.0,  title: 'Bienvenidos al parque' },
-    { index: 1, start: 4.0,  end: 16.0, loopStart: 8.0,  title: 'El parque de diversiones' },
+    { index: 0, start: 0.0,  end: 8.0,  title: 'Bienvenidos al parque' },
+    { index: 1, start: 8.0,  end: 16.0, loopStart: 8.0,  title: 'El parque de diversiones' },
     { index: 2, start: 16.0, end: 26.0, loopStart: 20.0, title: 'Invitación' }
   ];
 
   // Momentos clave dentro de story.mp4
-  var PARK_CTA_TIME = 8.0;          // Inicio del bucle en el parque (clip 3) -> aparece "Ver invitación"
+  var PARK_CTA_TIME = 8.0;          // Inicio del bucle del video 3 -> aparece "Ver Tiquete VIP"
   var FINAL_HUD_REVEAL_TIME = 18.2; // Entrada VIP terminada de aterrizar (clip 4) -> aparecen los botones finales
 
   var WA_MESSAGE = encodeURIComponent(
@@ -793,7 +793,7 @@
     state.seekTargetIndex = targetIndex;
     state.currentIndex = targetIndex;
     state.inParkLoop = targetIndex === 1;
-    state.parkCtaVisible = false;
+    state.parkCtaVisible = targetIndex === 1;
     if (targetIndex > state.maxReached) {
       state.maxReached = targetIndex;
     }
