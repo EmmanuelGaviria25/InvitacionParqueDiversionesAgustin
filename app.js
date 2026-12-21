@@ -10,12 +10,10 @@
     timeLabel: '3:00 pm',
     placeLabel: 'Parcela de los abuelos',
     momPhone: '573218463629', // +57 321 8463629 (confirmado)
-    dadPhone: '', // TODO: Agrega aquí el WhatsApp del papá con indicativo (ej. '573001234567')
-    mapsUrl: '', // TODO: Agrega aquí la URL exacta de Google Maps de Parcela de los abuelos
-    mapsFallbackUrl: 'https://www.google.com/maps/search/?api=1&query=Parcela+de+los+abuelos'
+    dadPhone: '' // TODO: Agrega aquí el WhatsApp del papá con indicativo (ej. '573001234567')
   };
 
-  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=2';
+  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=3';
   var STORY_VIDEO_SRC = 'story.mp4' + CACHE_QS;
   var BG_MUSIC_SRC = 'bg-music.mp3' + CACHE_QS;
   var COVER_IMG_SRC = 'cover.jpg' + CACHE_QS;
@@ -37,7 +35,6 @@
   var TICKET_REVEAL_TIME = 28.45;
   var FINAL_HUD_REVEAL_TIME = 29.2;
 
-  var ACTIVE_MAPS_URL = (EVENT_CONFIG.mapsUrl || '').trim() || EVENT_CONFIG.mapsFallbackUrl;
   var WA_MESSAGE = encodeURIComponent(
     '¡Hola! Confirmo mi asistencia al Primer Añito de Agustín en el Parque de Diversiones 🎡🎉'
   );
@@ -49,7 +46,6 @@
     'Fecha: ' + EVENT_CONFIG.dateLabel,
     'Hora: ' + EVENT_CONFIG.timeLabel,
     'Lugar: ' + EVENT_CONFIG.placeLabel,
-    'Ubicación: ' + ACTIVE_MAPS_URL,
     '',
     '¡Te esperamos para vivir una tarde llena de diversión!'
   ].join('\n');
@@ -85,7 +81,6 @@
   var btnWaDad = document.getElementById('btn-wa-dad');
   var btnCopyDetails = document.getElementById('btn-copy-details');
   var btnDownloadIcs = document.getElementById('btn-download-ics');
-  var mapLinks = Array.prototype.slice.call(document.querySelectorAll('[data-map-link="true"]'));
   var toastEl = document.getElementById('toast');
 
   var preloader = document.getElementById('preloader');
@@ -114,16 +109,12 @@
     audioBlobUrl: null
   };
 
-  /* -------------------- Configure Contact & Maps Links -------------------- */
+  /* -------------------- Configure Contact Links -------------------- */
   function normalizePhone(raw) {
     return String(raw || '').replace(/\D+/g, '');
   }
 
   function configureLinks() {
-    mapLinks.forEach(function (a) {
-      a.setAttribute('href', ACTIVE_MAPS_URL);
-    });
-
     var momDigits = normalizePhone(EVENT_CONFIG.momPhone);
     if (btnWaMom && momDigits) {
       btnWaMom.setAttribute('href', 'https://wa.me/' + momDigits + '?text=' + WA_MESSAGE);
@@ -1053,9 +1044,8 @@
       'BEGIN:VEVENT',
       'UID:agustin-primer-anito@parquediversiones',
       'SUMMARY:Primer Añito de Agustín — Parque de Diversiones',
-      'DESCRIPTION:¡Estás invitado al Primer Añito de Agustín en el Parque de Diversiones! Ubicación: ' + ACTIVE_MAPS_URL,
+      'DESCRIPTION:¡Estás invitado al Primer Añito de Agustín en el Parque de Diversiones!',
       'LOCATION:' + EVENT_CONFIG.placeLabel,
-      'URL:' + ACTIVE_MAPS_URL,
       'DTSTART:20261227T150000',
       'DTEND:20261227T190000',
       'END:VEVENT',
