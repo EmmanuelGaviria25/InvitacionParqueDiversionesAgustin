@@ -13,13 +13,13 @@
     dadPhone: '' // TODO: Agrega aquí el WhatsApp del papá con indicativo (ej. '573001234567')
   };
 
-  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=7';
+  var CACHE_QS = window.location.protocol === 'file:' ? '' : '?v=8';
   var STORY_VIDEO_SRC = 'story.mp4' + CACHE_QS;
   var BG_MUSIC_SRC = 'bg-music.mp3' + CACHE_QS;
   var COVER_IMG_SRC = 'cover.jpg' + CACHE_QS;
 
   // Pesos exactos generados en disco
-  var VIDEO_ESTIMATED_BYTES = 13879849;
+  var VIDEO_ESTIMATED_BYTES = 14013246;
   var AUDIO_ESTIMATED_BYTES = 2307177;
 
   var SCENES = [
