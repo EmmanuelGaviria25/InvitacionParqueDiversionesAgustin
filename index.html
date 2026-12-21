@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1c1326">
+  <title>Parque de Diversiones de Agustín — Primer Añito</title>
+  <meta name="description" content="¡Estás invitado al Primer Añito de Agustín! Entra al Parque de Diversiones para descubrir la fecha, hora y lugar de la celebración.">
+  <link rel="canonical" href="https://emmanuelgaviria25.github.io/InvitacionParqueDiversionesAgustin/">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preload" as="image" href="cover.jpg">
+  <link rel="preload" as="image" href="logo.png?v=1">
+  <link itemprop="thumbnailUrl" href="https://emmanuelgaviria25.github.io/InvitacionParqueDiversionesAgustin/og-preview.jpg">
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Parque de Diversiones de Agustín">
+  <meta property="og:url" content="https://emmanuelgaviria25.github.io/InvitacionParqueDiversionesAgustin/">
+  <meta property="og:title" content="Parque de Diversiones de Agustín — Primer Añito">
+  <meta property="og:description" content="¡Acompáñanos a celebrar el Primer Añito de Agustín! Domingo 27 de Diciembre · 3:00 pm · Parcela de los abuelos.">
+  <meta property="og:image" content="https://emmanuelgaviria25.github.io/InvitacionParqueDiversionesAgustin/og-preview.jpg">
+  <meta property="og:image:secure_url" content="https://emmanuelgaviria25.github.io/InvitacionParqueDiversionesAgustin/og-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Bienvenido al Parque de Diversiones de Agustín">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Parque de Diversiones de Agustín — Primer Añito">
+  <meta name="twitter:description" content="¡Acompáñanos a celebrar el Primer Añito de Agustín! Domingo 27 de Diciembre · 3:00 pm · Parcela de los abuelos.">
+  <meta name="twitter:image" content="https://emmanuelgaviria25.github.io/InvitacionParqueDiversionesAgustin/og-preview.jpg">
+  <meta name="twitter:image:alt" content="Bienvenido al Parque de Diversiones de Agustín">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Fredoka:wght@600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+  <div id="ambient-bg" aria-hidden="true">
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <main class="theater">
+    <section id="stage" class="stage" role="region" aria-label="Invitación interactiva de Agustín">
+      <div id="video-stack" class="video-stack">
+        <video
+          id="story-video"
+          class="scene-video is-active"
+          poster="cover.jpg"
+          preload="auto"
+          muted
+          playsinline
+          webkit-playsinline
+          x-webkit-airplay="deny"
+          disablepictureinpicture
+          controlslist="nodownload noplaybackrate"
+        ></video>
+        <img
+          id="cover-poster"
+          class="cover-poster"
+          src="cover.jpg"
+          alt="Telón del Parque de Diversiones de Agustín"
+        >
+      </div>
+
+      <!-- Ticket Invitation Content overlaid precisely inside the cream ticket frame in Scenes 5 & 6 -->
+      <div id="ticket-overlay" class="ticket-overlay" aria-hidden="true">
+        <div class="ticket-content">
+          <div class="ticket-header">
+            <p class="ticket-eyebrow">
+              <span class="ticket-eyebrow-diamond" aria-hidden="true">✦</span>
+              <span>Primer Añito</span>
+              <span class="ticket-eyebrow-diamond" aria-hidden="true">✦</span>
+            </p>
+            <p class="ticket-name">Agustín</p>
+            <div class="ticket-divider" aria-hidden="true">
+              <span class="ticket-divider-line"></span>
+              <span class="ticket-divider-diamond">◆</span>
+              <span class="ticket-divider-line"></span>
+            </div>
+          </div>
+
+          <!-- FECHA -->
+          <div class="ticket-block">
+            <div class="ticket-ribbon">
+              <svg viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ribTerracotta" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c84432"/>
+                    <stop offset="55%" stop-color="#a32b1e"/>
+                    <stop offset="100%" stop-color="#7f1d14"/>
+                  </linearGradient>
+                </defs>
+                <!-- Left tail -->
+                <path d="M4 22 L38 14 L34 44 L2 48 L12 34 Z" fill="#751a12" stroke="#4f1810" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Right tail -->
+                <path d="M216 22 L182 14 L186 44 L218 48 L208 34 Z" fill="#751a12" stroke="#4f1810" stroke-width="2.4" stroke-linejoin="round"/>
+                <!-- Main curved banner -->
+                <path d="M26 14 Q110 -2 194 14 L189 44 Q110 29 31 44 Z" fill="url(#ribTerracotta)" stroke="#4f1810" stroke-width="2.6" stroke-linejoin="round"/>
+                <!-- Warm cream highlight shine -->
+                <path d="M36 16 Q110 2 184 16" fill="none" stroke="rgba(255,241,198,0.48)" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span class="ticket-ribbon-text">Fecha</span>
+            </div>
+
+            <div class="ticket-date-row">
+              <svg class="ticket-star" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="starGoldL" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe391"/>
+                    <stop offset="55%" stop-color="#df9d33"/>
+                    <stop offset="100%" stop-color="#b97517"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 6 L39.8 22.4 L57.8 24.8 L44.6 37.4 L47.9 55.2 L32 46.6 L16.1 55.2 L19.4 37.4 L6.2 24.8 L24.2 22.4 Z" fill="url(#starGoldL)" stroke="#6b3e0d" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M22 25 L30 14" stroke="rgba(255,248,220,0.72)" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+              <span class="ticket-day">27</span>
+              <svg class="ticket-star ticket-star-right" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <linearGradient id="starGoldR" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffe391"/>
+                    <stop offset="55%" stop-color="#df9d33"/>
+                    <stop offset="100%" stop-color="#b97517"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 6 L39.8 22.4 L57.8 24.8 L44.6 37.4 L47.9 55.2 L32 46.6 L16.1 55.2 L19.4 37.4 L6.2 24.8 L24.2 22.4 Z" fill="url(#starGoldR)" stroke="#6b3e0d" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M22 25 L30 14" stroke="rgba(255,248,220,0.72)" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="ticket-month">Diciembre</p>
+          </div>
+
+          <!-- HORA -->
+          <div class="ticket-block">
+            <div class="ticket-ribbon">
+              <svg viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ribTeal" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5c93a3"/>
+                    <stop offset="55%" stop-color="#3f7080"/>
+                    <stop offset="100%" stop-color="#2d5461"/>
+                  </linearGradient>
+                </defs>
+                <path d="M4 22 L38 14 L34 44 L2 48 L12 34 Z" fill="#264854" stroke="#1f3a44" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M216 22 L182 14 L186 44 L218 48 L208 34 Z" fill="#264854" stroke="#1f3a44" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M26 14 Q110 -2 194 14 L189 44 Q110 29 31 44 Z" fill="url(#ribTeal)" stroke="#1f3a44" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M36 16 Q110 2 184 16" fill="none" stroke="rgba(255,248,224,0.44)" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span class="ticket-ribbon-text">Hora</span>
+            </div>
+            <p class="ticket-time">3:00 <span>pm</span></p>
+          </div>
+
+          <!-- LUGAR -->
+          <div class="ticket-block">
+            <div class="ticket-ribbon">
+              <svg viewBox="0 0 220 56" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ribSage" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#789652"/>
+                    <stop offset="55%" stop-color="#577337"/>
+                    <stop offset="100%" stop-color="#3f5725"/>
+                  </linearGradient>
+                </defs>
+                <path d="M4 22 L38 14 L34 44 L2 48 L12 34 Z" fill="#364b20" stroke="#283816" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M216 22 L182 14 L186 44 L218 48 L208 34 Z" fill="#364b20" stroke="#283816" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M26 14 Q110 -2 194 14 L189 44 Q110 29 31 44 Z" fill="url(#ribSage)" stroke="#283816" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M36 16 Q110 2 184 16" fill="none" stroke="rgba(255,248,224,0.44)" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span class="ticket-ribbon-text">Lugar</span>
+            </div>
+            <p class="ticket-place">Parcela<br>de los abuelos</p>
+          </div>
+
+          <p class="ticket-footer">★ ¡Te esperamos! ★</p>
+        </div>
+      </div>
+
+      <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+
+      <div id="scene-loader" class="scene-loader" hidden aria-hidden="true">
+        <span class="loader-star">
+          <svg class="ui-icon loader-star-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+        </span>
+      </div>
+
+      <header id="top-hud" class="top-hud">
+        <div class="hud-left">
+          <div id="scene-dots" class="scene-dots" role="navigation" aria-label="Escenas de la invitación">
+            <button type="button" class="scene-dot is-active" data-scene="0" aria-label="Escena 1: Se abre el telón" aria-current="step">1</button>
+            <button type="button" class="scene-dot" data-scene="1" aria-label="Escena 2: Bienvenidos al parque">2</button>
+            <button type="button" class="scene-dot" data-scene="2" aria-label="Escena 3: Entrada al parque">3</button>
+            <button type="button" class="scene-dot" data-scene="3" aria-label="Escena 4: Plaza de diversiones">4</button>
+            <button type="button" class="scene-dot" data-scene="4" aria-label="Escena 5: El boleto mágico">5</button>
+            <button type="button" class="scene-dot" data-scene="5" aria-label="Escena 6: La invitación">6</button>
+          </div>
+          <span id="scene-counter" class="scene-counter">1 / 6</span>
+        </div>
+
+        <div class="hud-right">
+          <button type="button" id="btn-mute" class="icon-btn" aria-pressed="false" aria-label="Silenciar música" title="Silenciar o activar música">
+            <svg id="icon-sound-on" class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <svg id="icon-sound-off" class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <line x1="22" y1="9" x2="16" y2="15"/>
+              <line x1="16" y1="9" x2="22" y2="15"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-clean-view" class="icon-btn" hidden aria-pressed="false" aria-label="Vista limpia" title="Ocultar controles para ver o capturar">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <button type="button" id="btn-restore-hud" class="restore-hud-btn" hidden aria-label="Mostrar controles">
+        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span>Mostrar controles</span>
+      </button>
+
+      <!-- Intro overlay anchored over lower third of closed curtains -->
+      <div id="intro-overlay" class="intro-overlay">
+        <div class="intro-card">
+          <p class="intro-tagline">¡Que se abra el telón!</p>
+          <button type="button" id="btn-start" class="btn-carnival">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+              <path d="M13 5v2"/>
+              <path d="M13 17v2"/>
+              <path d="M13 11v2"/>
+            </svg>
+            <span>Entrar al parque</span>
+          </button>
+          <p class="intro-hint">Con música de feria · Primer Añito de Agustín</p>
+        </div>
+      </div>
+
+      <!-- Scene 4 Loop CTA: "Ver invitación" -->
+      <div id="scene4-cta" class="scene4-cta" hidden>
+        <button type="button" id="btn-view-invitation" class="btn-view-invitation">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+            <path d="M13 5v2"/>
+            <path d="M13 17v2"/>
+            <path d="M13 11v2"/>
+          </svg>
+          <span>Ver invitación</span>
+          <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Final Actions HUD shown once ticket reveals in Scenes 5 & 6 -->
+      <footer id="bottom-hud" class="bottom-hud" hidden>
+        <div id="final-actions" class="final-actions-stack">
+          <button type="button" id="btn-rsvp" class="btn-final-primary">
+            <svg class="ui-icon ui-icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>Confirmar asistencia</span>
+          </button>
+          <div class="final-actions-row">
+            <a
+              id="btn-map"
+              class="btn-final-map"
+              data-map-link="true"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Parcela+de+los+abuelos"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Google Maps</span>
+            </a>
+            <button type="button" id="btn-replay-all" class="btn-final-secondary" aria-label="Repetir invitación">
+              <svg class="ui-icon ui-icon-md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+                <path d="M3 3v5h5"/>
+              </svg>
+              <span>Repetir</span>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <!-- RSVP & Party Details Modal -->
+      <div id="rsvp-modal" class="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-backdrop" data-close-modal="true"></div>
+        <div class="modal-card">
+          <button type="button" id="btn-close-modal" class="modal-close" aria-label="Cerrar detalles">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+          <p class="modal-eyebrow">Primer Añito</p>
+          <h2 id="modal-title" class="modal-title">Parque de Diversiones de Agustín</h2>
+          <p class="modal-subtitle">¡Acompáñanos a celebrar su Primer Añito!</p>
+
+          <dl class="details-list">
+            <div class="detail-row">
+              <dt>
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span>Fecha</span>
+              </dt>
+              <dd>Domingo, 27 de Diciembre</dd>
+            </div>
+            <div class="detail-row">
+              <dt>
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span>Hora</span>
+              </dt>
+              <dd>3:00 pm</dd>
+            </div>
+            <div class="detail-row">
+              <dt>
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span>Lugar</span>
+              </dt>
+              <dd>
+                Parcela de los abuelos<br>
+                <a class="detail-map-link" data-map-link="true" href="https://www.google.com/maps/search/?api=1&amp;query=Parcela+de+los+abuelos" target="_blank" rel="noopener noreferrer">Ver en Google Maps ↗</a>
+              </dd>
+            </div>
+          </dl>
+
+          <p class="modal-closing">¡Te esperamos para vivir una tarde llena de diversión!</p>
+
+          <div class="modal-actions">
+            <p class="modal-wa-label">Confirmar asistencia por WhatsApp</p>
+            <div class="modal-wa-row">
+              <a
+                id="btn-wa-mom"
+                class="modal-btn modal-btn-whatsapp"
+                href="https://wa.me/573218463629?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20Primer%20A%C3%B1ito%20de%20Agust%C3%ADn%20en%20el%20Parque%20de%20Diversiones%20%F0%9F%8E%A1%F0%9F%8E%89"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Confirmar asistencia por WhatsApp con Mamá"
+              >
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>Mamá</span>
+              </a>
+              <a
+                id="btn-wa-dad"
+                class="modal-btn modal-btn-whatsapp is-pending"
+                href="#"
+                data-pending="true"
+                aria-label="Confirmar asistencia por WhatsApp con Papá"
+              >
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>Papá</span>
+              </a>
+            </div>
+            <a
+              id="btn-modal-map"
+              class="modal-btn modal-btn-primary"
+              data-map-link="true"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Parcela+de+los+abuelos"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Cómo llegar (Google Maps)</span>
+            </a>
+            <button type="button" id="btn-copy-details" class="modal-btn modal-btn-secondary">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copiar invitación</span>
+            </button>
+            <button type="button" id="btn-download-ics" class="modal-btn modal-btn-secondary">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+                <line x1="12" y1="14" x2="12" y2="18"/>
+                <line x1="10" y1="16" x2="14" y2="16"/>
+              </svg>
+              <span>Guardar en calendario (.ics)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- Carnival Preloader -->
+      <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Cargando la invitación del parque">
+        <div class="preloader-ambient" aria-hidden="true">
+          <span class="preloader-dust dust-1"></span>
+          <span class="preloader-dust dust-2"></span>
+          <span class="preloader-dust dust-3"></span>
+          <span class="preloader-dust dust-4"></span>
+          <span class="preloader-dust dust-5"></span>
+          <span class="preloader-dust dust-6"></span>
+        </div>
+        <div class="preloader-card">
+          <div class="preloader-emblem" aria-hidden="true">
+            <div class="preloader-ring preloader-ring-outer"></div>
+            <div class="preloader-ring preloader-ring-inner"></div>
+            <img class="preloader-logo" src="logo.png?v=1" alt="" width="88" height="88">
+          </div>
+          <p class="preloader-eyebrow">Primer Añito</p>
+          <h1 class="preloader-title">Parque de Diversiones<br>de Agustín</h1>
+          <div class="preloader-progress-wrap">
+            <div class="preloader-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="preloader-progressbar">
+              <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
+            </div>
+            <div class="preloader-meta">
+              <span id="preloader-status" class="preloader-status">Preparando la feria...</span>
+              <span id="preloader-percent" class="preloader-percent">0%</span>
+            </div>
+          </div>
+          <button type="button" id="btn-preloader-retry" class="preloader-retry-btn" hidden>Reintentar carga</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <audio id="bg-music" preload="auto" loop></audio>
+  <script src="app.js?v=2"></script>
+</body>
+</html>
